@@ -42,8 +42,11 @@ def train(data_path=config.DATA_PATH, labels_path=config.LABELS_PATH,
     print(f"Training on {len(images)} images, class counts {np.bincount(labels).tolist()}")
 
     if len(cnn_seeds):
+        import tensorflow as tf
         from src.models.cnn import train_cnn
 
+        print(f"TensorFlow {tf.__version__}, GPUs: {tf.config.list_physical_devices('GPU') or 'NONE (CPU only)'}",
+              flush=True)
         for seed in cnn_seeds:
             start = time.time()
             model, _ = train_cnn(images, labels, cnn_cfg, seed=seed, verbose=2)
