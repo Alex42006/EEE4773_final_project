@@ -20,6 +20,15 @@ echo "== python";         which python; python -c "import tensorflow as tf; prin
 echo "== LD_LIBRARY_PATH (with pip CUDA libs, set in common.sh)"; echo "$LD_LIBRARY_PATH" | tr ':' '\n'
 echo; echo "== TEST A: current job setup"
 python -c "$TEST" 2>&1 | grep -E "$FILTER"
+echo; echo "== TEST A2: one real training step (conv + BatchNorm on GPU)"
+python - <<'PY' 2>&1 | grep -E "RESULT|Error|error|FAILED" | head -5
+import numpy as np, keras
+m = keras.Sequential([keras.Input((128, 128, 3)), keras.layers.Conv2D(32, 3), keras.layers.BatchNormalization(),
+                      keras.layers.ReLU(), keras.layers.GlobalAveragePooling2D(), keras.layers.Dense(5, activation="softmax")])
+m.compile("adam", "sparse_categorical_crossentropy")
+h = m.fit(np.random.rand(64, 128, 128, 3).astype("float32"), np.random.randint(0, 5, 64), epochs=2, verbose=0)
+print("RESULT training step OK, loss", round(h.history["loss"][-1], 3))
+PY
 echo; echo "== TEST B: only pip CUDA libs on LD_LIBRARY_PATH (conda env only)"
 [ -n "${NV_LIBS:-}" ] && LD_LIBRARY_PATH=$NV_LIBS python -c "$TEST" 2>&1 | grep -E "$FILTER"
 echo; echo "== TEST C: HiPerGator tensorflow modules available"
