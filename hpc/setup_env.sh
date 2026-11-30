@@ -3,7 +3,9 @@
 # Usage (on a login node):  bash hpc/setup_env.sh [group]
 set -euo pipefail
 GROUP=${1:-$(id -gn)}   # default: your primary group
-ENV_DIR=/blue/$GROUP/$USER/envs/campus-scenes
+BASE=/blue/$GROUP/$USER
+if ! mkdir -p "$BASE/envs" 2>/dev/null; then BASE=$HOME; fi   # no /blue access -> home dir
+ENV_DIR=${ENV_DIR:-$BASE/envs/campus-scenes}
 module load conda
 conda env create -p "$ENV_DIR" -f environment.yml
 conda run -p "$ENV_DIR" pip install "tensorflow[and-cuda]==2.21.0"
