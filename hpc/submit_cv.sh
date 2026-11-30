@@ -7,8 +7,10 @@ set -euo pipefail
 # Without GROUP: your primary group and Slurm's default account.
 if [ -n "${GROUP:-}" ]; then A=(--account="$GROUP" --qos="$GROUP"); else A=(); GROUP=$(id -gn); fi
 export GROUP
+# GPU partition: PARTITION=<name> overrides the "gpu" default in the .sbatch files (see `sinfo -s`).
+G=(); [ -n "${PARTITION:-}" ] && G=(--partition="$PARTITION")
 TAG=${1:?tag required}; shift
-folds=$(sbatch --parsable "${A[@]}" hpc/cnn_cv.sbatch "$TAG" "$@")
+folds=$(sbatch --parsable "${A[@]}" "${G[@]}" hpc/cnn_cv.sbatch "$TAG" "$@")
 merge=$(sbatch --parsable "${A[@]}" --dependency=afterok:$folds --job-name=campus-merge \
         --cpus-per-task=2 --mem=8gb --time=00:15:00 --output="logs/merge_${TAG}_%j.out" \
         --wrap="source hpc/common.sh && python -u -m src.experiments.cnn_cv --tag $TAG --merge $*")
