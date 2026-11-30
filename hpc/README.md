@@ -8,7 +8,7 @@ the usual HiPerGator layout. If a job is rejected, check them with `sinfo -s` an
 
 ```bash
 ssh <gatorlink>@hpg.rc.ufl.edu
-cd /blue/<group>/$USER
+cd /blue/$(id -gn)/$USER    # if this fails (missing / permission denied): cd ~
 git clone https://github.com/ethankrol/EEE4773_final_project.git && cd EEE4773_final_project
 git checkout improved-classifier
 ```
@@ -29,7 +29,7 @@ Check that TensorFlow sees a GPU, using a short interactive GPU session:
 
 ```bash
 srun --partition=gpu --gpus=1 --mem=8gb --time=00:10:00 --pty bash
-module load conda && conda activate /blue/<group>/$USER/envs/campus-scenes
+module load conda && conda activate /blue/$(id -gn)/$USER/envs/campus-scenes   # or ~/envs/campus-scenes
 python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
 exit
 ```
