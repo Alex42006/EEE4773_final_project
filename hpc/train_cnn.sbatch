@@ -8,4 +8,9 @@
 #SBATCH --output=logs/%x_%A_%a.out
 # One final-model CNN per array task (ensemble member = array index).
 source hpc/common.sh
-python -u train.py --cnn-seed "$SLURM_ARRAY_TASK_ID"
+# Retry: GPU runs occasionally crash with a transient cuDNN error.
+for attempt in 1 2 3; do
+  python -u train.py --cnn-seed "$SLURM_ARRAY_TASK_ID" && exit 0
+  echo "attempt $attempt failed, retrying" >&2
+done
+exit 1
