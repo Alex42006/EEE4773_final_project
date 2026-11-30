@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=campus-finalize
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=2
 #SBATCH --mem=16gb
 #SBATCH --time=00:30:00
 #SBATCH --output=logs/%x_%j.out
