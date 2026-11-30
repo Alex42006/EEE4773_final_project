@@ -9,6 +9,7 @@
 #SBATCH --time=00:15:00
 #SBATCH --output=logs/gpu_check_%j.out
 # One-shot diagnosis of "TensorFlow sees no GPU". Usage: sbatch hpc/gpu_check.sbatch
+export GROUP=${GROUP:-eel5840}
 source hpc/common.sh
 export TF_CPP_MIN_LOG_LEVEL=0
 TEST='import tensorflow as tf; print("RESULT", tf.config.list_physical_devices("GPU"))'
