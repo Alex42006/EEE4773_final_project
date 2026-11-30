@@ -5,7 +5,7 @@ Slurm account, the QOS and `/blue/eel5840/$USER`. Without it, the scripts use yo
 Below, `<group>` means `eel5840`. The partition names, `module load conda` and `/blue` paths follow
 the usual HiPerGator layout. If a job is rejected, check them with `sinfo -s` and `module spider conda`.
 If you get "Invalid partition name", find the GPU partition with `sinfo -o "%P %G" | grep -i gpu` and
-add `PARTITION=<name>` in front of the submit commands, e.g. `PARTITION=hwgui GROUP=eel5840 bash hpc/submit_train.sh`.
+add `PARTITION=<name>` in front of the submit commands, e.g. `PARTITION=<name> GROUP=eel5840 bash hpc/submit_train.sh`.
 
 ## 1. Get the code and data there (once)
 
