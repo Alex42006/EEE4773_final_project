@@ -31,7 +31,7 @@ bash hpc/setup_env.sh eel5840
 Check that TensorFlow sees a GPU, using a short interactive GPU session:
 
 ```bash
-srun --account=eel5840 --qos=eel5840 --partition=gpu --gpus=1 --mem=8gb --time=00:10:00 --pty bash
+srun --account=eel5840 --qos=eel5840 --gpus=1 --mem=8gb --time=00:10:00 --pty bash
 module load conda && conda activate /blue/eel5840/$USER/envs/campus-scenes   # or ~/envs/campus-scenes
 python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
 exit

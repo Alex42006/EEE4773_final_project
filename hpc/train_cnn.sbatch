@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=campus-cnn
-#SBATCH --partition=gpu
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=24gb
