@@ -8,6 +8,9 @@ if [ -n "${GROUP:-}" ]; then A=(--account="$GROUP" --qos="$GROUP"); else A=(); G
 export GROUP
 # Partition: Slurm default unless PARTITION=<name> is set (see `sinfo -s`).
 G=(); [ -n "${PARTITION:-}" ] && G=(--partition="$PARTITION")
+# QOS limits: CPUS per GPU job (default 4) and MAX_PARALLEL array tasks at once (default 5).
+#   e.g. CPUS=2 MAX_PARALLEL=1 GROUP=eel5840 bash hpc/submit_train.sh
+G+=(--cpus-per-task="${CPUS:-4}" --array="0-4%${MAX_PARALLEL:-5}")
 cnn=$(sbatch --parsable "${A[@]}" "${G[@]}" hpc/train_cnn.sbatch)
 svm=$(sbatch --parsable "${A[@]}" hpc/train_svm.sbatch)
 fin=$(sbatch --parsable "${A[@]}" --dependency=afterok:$cnn:$svm hpc/finalize.sbatch)
