@@ -150,7 +150,8 @@ def train_cnn(images, labels, cfg=config.CNN, seed=0, val_images=None, val_label
     model.compile(
         optimizer=keras.optimizers.AdamW(schedule, weight_decay=cfg["weight_decay"]),
         loss=keras.losses.CategoricalCrossentropy(label_smoothing=cfg["label_smoothing"]),
-        metrics=["accuracy"])
+        metrics=["accuracy"],
+        jit_compile=False)  # XLA on GPU intermittently fails with CUDNN_STATUS_EXECUTION_FAILED
     validation = None
     if val_images is not None:
         validation = (resize_batch(val_images, cfg["image_size"]),

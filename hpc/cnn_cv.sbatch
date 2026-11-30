@@ -10,4 +10,9 @@
 #   sbatch hpc/cnn_cv.sbatch noaug --no-aug
 source hpc/common.sh
 TAG=${1:?usage: sbatch hpc/cnn_cv.sbatch <tag> [cnn_cv flags]}; shift
-python -u -m src.experiments.cnn_cv --tag "$TAG" --fold "$SLURM_ARRAY_TASK_ID" "$@"
+# Retry: GPU runs occasionally crash with a transient cuDNN error.
+for attempt in 1 2 3; do
+  python -u -m src.experiments.cnn_cv --tag "$TAG" --fold "$SLURM_ARRAY_TASK_ID" "$@" && exit 0
+  echo "attempt $attempt failed, retrying" >&2
+done
+exit 1
