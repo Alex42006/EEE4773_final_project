@@ -1,0 +1,15 @@
+corruption           CNN     SVM   fused  (weighted F1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+WARNING:tensorflow:5 out of the last 9 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x359f07520> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 10 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x359f07520> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+clean              0.832   0.744   0.786  conf=0.77
+gaussian_noise     0.805   0.266   0.656  conf=0.59
+gaussian_blur      0.825   0.537   0.793  conf=0.63
+motion_blur        0.840   0.715   0.810  conf=0.72
+dark               0.477   0.530   0.521  conf=0.53
+bright             0.586   0.646   0.719  conf=0.56
+low_contrast       0.642   0.714   0.726  conf=0.69
+jpeg_q15           0.817   0.686   0.794  conf=0.71
+occlusion_25pct    0.784   0.437   0.743  conf=0.56
+rotate_20          0.798   0.697   0.767  conf=0.74
+grayscale          0.754   0.673   0.721  conf=0.68
