@@ -9,4 +9,4 @@ tqdm
 tensorflow==2.21.0
 keras==3.12.1
 albumentations==2.0.8
-opencv-python-headless==5.0.0
+opencv-python-headless==5.0.0.93
