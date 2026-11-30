@@ -20,7 +20,7 @@ echo "== python";         which python; python -c "import tensorflow as tf; prin
 echo "== LD_LIBRARY_PATH (with pip CUDA libs, set in common.sh)"; echo "$LD_LIBRARY_PATH" | tr ':' '\n'
 echo; echo "== TEST A: current job setup"
 python -c "$TEST" 2>&1 | grep -E "$FILTER"
-echo; echo "== TEST B: only pip CUDA libs on LD_LIBRARY_PATH (no system CUDA)"
-LD_LIBRARY_PATH=$NV_LIBS python -c "$TEST" 2>&1 | grep -E "$FILTER"
+echo; echo "== TEST B: only pip CUDA libs on LD_LIBRARY_PATH (conda env only)"
+[ -n "${NV_LIBS:-}" ] && LD_LIBRARY_PATH=$NV_LIBS python -c "$TEST" 2>&1 | grep -E "$FILTER"
 echo; echo "== TEST C: HiPerGator tensorflow modules available"
 module -t spider tensorflow 2>&1 | head -20
