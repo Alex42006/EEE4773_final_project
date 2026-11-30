@@ -7,7 +7,7 @@ set -euo pipefail
 # Without GROUP: your primary group and Slurm's default account.
 if [ -n "${GROUP:-}" ]; then A=(--account="$GROUP" --qos="$GROUP"); else A=(); GROUP=$(id -gn); fi
 export GROUP
-# GPU partition: PARTITION=<name> overrides the "gpu" default in the .sbatch files (see `sinfo -s`).
+# Partition: Slurm default unless PARTITION=<name> is set (see `sinfo -s`).
 G=(); [ -n "${PARTITION:-}" ] && G=(--partition="$PARTITION")
 TAG=${1:?tag required}; shift
 folds=$(sbatch --parsable "${A[@]}" "${G[@]}" hpc/cnn_cv.sbatch "$TAG" "$@")
