@@ -2,7 +2,7 @@
 #SBATCH --job-name=campus-cv
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem=24gb
+#SBATCH --mem=12gb
 #SBATCH --time=01:00:00
 #SBATCH --array=0-4
 #SBATCH --output=logs/%x_%A_%a.out
