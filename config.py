@@ -18,7 +18,7 @@ CV_FOLDS = 5
 
 # ---- From-scratch CNN -------------------------------------------------------
 CNN = {
-    "image_size": 128,                # network input resolution
+    "image_size": 224,                # network input resolution
     "widths": (32, 64, 128, 256),     # filters per residual stage
     "blocks_per_stage": 2,
     "dropout": 0.3,

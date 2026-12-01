@@ -3,7 +3,7 @@
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=12gb
-#SBATCH --time=01:00:00
+#SBATCH --time=02:00:00
 #SBATCH --array=0-4
 #SBATCH --output=logs/%x_%A_%a.out
 # One final-model CNN per array task (ensemble member = array index).
