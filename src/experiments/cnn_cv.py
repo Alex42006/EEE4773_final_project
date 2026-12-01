@@ -5,7 +5,7 @@
     python -m src.experiments.cnn_cv --tag base --merge         # combine finished folds
 
 Ablation flags (each run needs its own --tag):
-    --epochs N  --image-size N  --mix-prob P  --label-smoothing S  --no-aug  --no-tta
+    --epochs N  --image-size N  --mix-prob P  --label-smoothing S  --no-aug  --no-tta  --extra-aug
 
 Saves out-of-fold probabilities (for fusion tuning) and fold-ensemble held-out probabilities.
 """
@@ -30,6 +30,8 @@ def parse_args():
     parser.add_argument("--label-smoothing", type=float, default=config.CNN["label_smoothing"])
     parser.add_argument("--no-aug", action="store_true", help="resize only, no augmentation")
     parser.add_argument("--no-tta", action="store_true")
+    parser.add_argument("--extra-aug", action="store_true",
+                        help="add weather + strong lighting augmentation (all classes)")
     parser.add_argument("--fold", type=int, help="run only this fold (0-based)")
     parser.add_argument("--merge", action="store_true", help="merge saved per-fold results")
     return parser.parse_args()
@@ -40,7 +42,7 @@ def run_fold(k, cfg, out, dev_x, dev_y, hold_x, no_aug=False):
 
     if no_aug:
         import albumentations as A
-        cnn.make_train_augmentation = lambda size: A.Compose([A.Resize(size, size)])
+        cnn.make_train_augmentation = lambda size, extra=False: A.Compose([A.Resize(size, size)])
     tr, va = cv_folds(dev_y)[k]
     start = time.time()
     model, history = cnn.train_cnn(dev_x[tr], dev_y[tr], cfg, seed=k,
@@ -87,7 +89,7 @@ def main():
     args = parse_args()
     cfg = dict(config.CNN, epochs=args.epochs, image_size=args.image_size,
                mix_prob=args.mix_prob, label_smoothing=args.label_smoothing,
-               tta=not args.no_tta)
+               tta=not args.no_tta, extra_aug=args.extra_aug or config.CNN["extra_aug"])
     out = config.RESULTS_DIR / f"cnn_{args.tag}"
     out.mkdir(parents=True, exist_ok=True)
     images, labels = load_images(config.DATA_PATH, config.LABELS_PATH)

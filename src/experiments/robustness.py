@@ -34,6 +34,11 @@ CORRUPTIONS = {
                                        hole_width_range=(0.5, 0.5), p=1),
     "rotate_20": A.Affine(rotate=(20, 20), border_mode=cv2.BORDER_REFLECT_101, p=1),
     "grayscale": A.ToGray(p=1),
+    # weather (stronger than the --extra-aug training settings)
+    "fog": A.RandomFog(fog_coef_range=(0.5, 0.5), alpha_coef=0.1, p=1),
+    "rain": A.RandomRain(rain_type="heavy", brightness_coefficient=0.8, p=1),
+    "shadow": A.RandomShadow(shadow_roi=(0, 0, 1, 1), num_shadows_limit=(2, 2),
+                             shadow_intensity_range=(0.6, 0.6), p=1),
 }
 
 
