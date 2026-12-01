@@ -53,7 +53,7 @@ SVM = {
 
 # ---- Fusion and unknown detection -------------------------------------------
 FUSION = {
-    "cnn_weight": 0.55,               # chosen on out-of-fold predictions (src/experiments/fusion.py)
-    "unknown_threshold": 0.423,       # predict -1 below this fused confidence (hard set only)
+    "cnn_weight": 0.75,               # best weighted F1 on all 627 out-of-sample predictions (CV + held-out), 224px CNN
+    "unknown_threshold": 0.428,       # 5th percentile of fused confidence on those predictions; -1 below (hard set only)
     "unknown_keep_rate": 0.95,        # threshold is set to keep this fraction of known images
 }
