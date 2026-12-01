@@ -54,8 +54,28 @@ def build_cnn(cfg=config.CNN, num_classes=config.NUM_CLASSES):
 
 
 # --------------------------------------------------------------------------- data
-def make_train_augmentation(size):
-    """Geometric, photometric and corruption augmentations (robustness for the hard set)."""
+def make_train_augmentation(size, extra=False):
+    """Geometric, photometric and corruption augmentations (robustness for the hard set).
+
+    extra=True adds weather effects and strong lighting changes, applied to every class
+    (outdoor-only weather would teach the model that "weather means outdoor").
+    """
+    extra_ops = [
+        A.OneOf([
+            A.RandomFog(fog_coef_range=(0.1, 0.35), alpha_coef=0.08),
+            A.RandomRain(rain_type="drizzle", drop_length=10, blur_value=3,
+                         brightness_coefficient=0.85),
+            A.RandomSnow(snow_point_range=(0.1, 0.25), brightness_coeff=1.5),
+            A.RandomShadow(shadow_roi=(0, 0, 1, 1), num_shadows_limit=(1, 2),
+                           shadow_intensity_range=(0.3, 0.6)),
+            A.RandomSunFlare(flare_roi=(0, 0, 1, 0.5), src_radius=30,
+                             num_flare_circles_range=(1, 3)),
+        ], p=0.25),
+        A.OneOf([
+            A.RandomBrightnessContrast(brightness_limit=(-0.5, 0.4), contrast_limit=(-0.5, 0.3)),
+            A.RandomGamma(gamma_limit=(50, 250)),       # >100 darkens, <100 brightens
+        ], p=0.3),
+    ] if extra else []
     return A.Compose([
         A.RandomResizedCrop(size=(size, size), scale=(0.35, 1.0), ratio=(0.75, 1.33)),
         A.HorizontalFlip(p=0.5),
@@ -65,6 +85,7 @@ def make_train_augmentation(size):
             A.RandomGamma(gamma_limit=(65, 140)),
             A.CLAHE(),
         ], p=0.7),
+        *extra_ops,
         A.ToGray(p=0.1),
         A.OneOf([
             A.GaussianBlur(blur_limit=(3, 5)),
@@ -90,7 +111,7 @@ class AugmentedSequence(keras.utils.PyDataset):
         super().__init__(workers=cfg.get("workers", 1), use_multiprocessing=False, **kwargs)
         self.images, self.labels, self.cfg = images, labels, cfg
         self.batch_size = cfg["batch_size"]
-        self.aug = make_train_augmentation(cfg["image_size"])
+        self.aug = make_train_augmentation(cfg["image_size"], extra=cfg.get("extra_aug", False))
         self.rng = np.random.default_rng(seed)
         self.order = self.rng.permutation(len(images))
 

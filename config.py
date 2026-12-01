@@ -33,6 +33,7 @@ CNN = {
     "cutmix_alpha": 1.0,
     "ensemble_size": 5,               # number of CNNs trained for the final model
     "tta": True,                      # average predictions over original + flipped image
+    "extra_aug": False,               # + weather (fog/rain/snow/shadow/flare) and strong lighting
     "workers": int(os.environ.get("SLURM_CPUS_PER_TASK", 4)),  # augmentation threads
 }
 
